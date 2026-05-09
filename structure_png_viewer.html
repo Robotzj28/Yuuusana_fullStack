@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>项目功能结构图 PNG 生成页</title>
+<style>
+    body { font-family: "Microsoft YaHei", sans-serif; text-align: center; padding: 20px; background: #f0f2f5; }
+    h2 { color: #333; }
+    #container { margin-top: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: inline-block; background: white; padding: 20px; border-radius: 8px; overflow: auto; max-width: 95%; }
+    img { border: 1px solid #eee; display: block; margin: 0 auto; }
+    .tip { color: #666; margin-bottom: 20px; font-size: 14px; }
+    .btn { display: inline-block; padding: 10px 20px; background-color: #1890ff; color: white; text-decoration: none; border-radius: 4px; margin-top: 10px; cursor: pointer; }
+    .btn:hover { background-color: #40a9ff; }
+</style>
+</head>
+<body>
+    <h2>项目功能结构图 (PNG预览)</h2>
+    <p class="tip">如果图片显示不全，请尝试缩小浏览器缩放比例，或者直接点击下方按钮下载。</p>
+    <a id="downloadBtn" class="btn" download="项目功能结构图.png">下载 PNG 图片</a>
+    <br><br>
+    <div id="container"></div>
+
+    <script>
+        const svgContent = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <style>
+      .box { fill: white; stroke: black; stroke-width: 2; }
+      .line { stroke: black; stroke-width: 2; fill: none; }
+      .text { font-family: "Microsoft YaHei", SimHei, sans-serif; font-size: 18px; text-anchor: middle; dominant-baseline: middle; font-weight: bold; }
+      .title { font-size: 24px; }
+      .small-text { font-size: 16px; font-weight: normal; }
+    </style>
+  </defs>
+  
+  <rect width="1200" height="800" fill="white" />
+
+  <!-- 根节点 -->
+  <!-- Center: 600 -->
+  <rect x="450" y="50" width="300" height="70" class="box" />
+  <text x="600" y="85" class="text title">烘焙成本核算管理系统</text>
+
+  <!-- 连接线 L1 -> L2 -->
+  <!-- Split to 300 (Admin) and 900 (User) -->
+  <path d="M600 120 L600 150 M300 150 L900 150 M300 150 L300 180 M900 150 L900 180" class="line" />
+
+  <!-- 第二层节点 -->
+  <!-- 左：管理员 (Center 300) -->
+  <rect x="220" y="180" width="160" height="60" class="box" />
+  <text x="300" y="210" class="text">管理员</text>
+
+  <!-- 右：普通用户 (Center 900) -->
+  <rect x="820" y="180" width="160" height="60" class="box" />
+  <text x="900" y="210" class="text">普通用户</text>
+
+  <!-- 第三层连接线 -->
+  <!-- 左侧 Admin 连接线 -->
+  <!-- Children centers: 150, 210, 270, 330, 390, 450 -->
+  <path d="M300 240 L300 270 M150 270 L450 270" class="line" />
+  <line x1="150" y1="270" x2="150" y2="300" class="line" />
+  <line x1="210" y1="270" x2="210" y2="300" class="line" />
+  <line x1="270" y1="270" x2="270" y2="300" class="line" />
+  <line x1="330" y1="270" x2="330" y2="300" class="line" />
+  <line x1="390" y1="270" x2="390" y2="300" class="line" />
+  <line x1="450" y1="270" x2="450" y2="300" class="line" />
+
+  <!-- 右侧 User 连接线 -->
+  <!-- Children centers: 810, 870, 930, 990 -->
+  <path d="M900 240 L900 270 M810 270 L990 270" class="line" />
+  <line x1="810" y1="270" x2="810" y2="300" class="line" />
+  <line x1="870" y1="270" x2="870" y2="300" class="line" />
+  <line x1="930" y1="270" x2="930" y2="300" class="line" />
+  <line x1="990" y1="270" x2="990" y2="300" class="line" />
+
+  <!-- 第三层节点 (竖排) -->
+  <!-- Admin 功能 -->
+  <!-- 1. 首页 -->
+  <rect x="130" y="300" width="40" height="200" class="box" />
+  <text x="150" y="400" class="text small-text">
+    <tspan x="150" dy="-20">首</tspan>
+    <tspan x="150" dy="30">页</tspan>
+  </text>
+
+  <!-- 2. 品类管理 -->
+  <rect x="190" y="300" width="40" height="200" class="box" />
+  <text x="210" y="400" class="text small-text">
+    <tspan x="210" dy="-45">品</tspan>
+    <tspan x="210" dy="30">类</tspan>
+    <tspan x="210" dy="30">管</tspan>
+    <tspan x="210" dy="30">理</tspan>
+  </text>
+
+  <!-- 3. 原材料管理 -->
+  <rect x="250" y="300" width="40" height="200" class="box" />
+  <text x="270" y="400" class="text small-text">
+    <tspan x="270" dy="-60">原</tspan>
+    <tspan x="270" dy="30">材</tspan>
+    <tspan x="270" dy="30">料</tspan>
+    <tspan x="270" dy="30">管</tspan>
+    <tspan x="270" dy="30">理</tspan>
+  </text>
+
+  <!-- 4. 半成品管理 -->
+  <rect x="310" y="300" width="40" height="200" class="box" />
+  <text x="330" y="400" class="text small-text">
+    <tspan x="330" dy="-60">半</tspan>
+    <tspan x="330" dy="30">成</tspan>
+    <tspan x="330" dy="30">品</tspan>
+    <tspan x="330" dy="30">管</tspan>
+    <tspan x="330" dy="30">理</tspan>
+  </text>
+
+  <!-- 5. 成品管理 -->
+  <rect x="370" y="300" width="40" height="200" class="box" />
+  <text x="390" y="400" class="text small-text">
+    <tspan x="390" dy="-45">成</tspan>
+    <tspan x="390" dy="30">品</tspan>
+    <tspan x="390" dy="30">管</tspan>
+    <tspan x="390" dy="30">理</tspan>
+  </text>
+
+  <!-- 6. 成本核算 -->
+  <rect x="430" y="300" width="40" height="200" class="box" />
+  <text x="450" y="400" class="text small-text">
+    <tspan x="450" dy="-45">成</tspan>
+    <tspan x="450" dy="30">本</tspan>
+    <tspan x="450" dy="30">核</tspan>
+    <tspan x="450" dy="30">算</tspan>
+  </text>
+
+  <!-- User 功能 -->
+  <!-- 1. 首页 -->
+  <rect x="790" y="300" width="40" height="200" class="box" />
+  <text x="810" y="400" class="text small-text">
+    <tspan x="810" dy="-20">首</tspan>
+    <tspan x="810" dy="30">页</tspan>
+  </text>
+
+  <!-- 2. 配方查询 -->
+  <rect x="850" y="300" width="40" height="200" class="box" />
+  <text x="870" y="400" class="text small-text">
+    <tspan x="870" dy="-45">配</tspan>
+    <tspan x="870" dy="30">方</tspan>
+    <tspan x="870" dy="30">查</tspan>
+    <tspan x="870" dy="30">询</tspan>
+  </text>
+
+  <!-- 3. 成本查询 -->
+  <rect x="910" y="300" width="40" height="200" class="box" />
+  <text x="930" y="400" class="text small-text">
+    <tspan x="930" dy="-45">成</tspan>
+    <tspan x="930" dy="30">本</tspan>
+    <tspan x="930" dy="30">查</tspan>
+    <tspan x="930" dy="30">询</tspan>
+  </text>
+
+  <!-- 4. 个人中心 -->
+  <rect x="970" y="300" width="40" height="200" class="box" />
+  <text x="990" y="400" class="text small-text">
+    <tspan x="990" dy="-45">个</tspan>
+    <tspan x="990" dy="30">人</tspan>
+    <tspan x="990" dy="30">中</tspan>
+    <tspan x="990" dy="30">心</tspan>
+  </text>
+
+  <!-- 装饰线 -->
+  <path d="M50 85 L50 50 L80 50" stroke="#ddd" stroke-width="4" fill="none" />
+  <path d="M1120 50 L1150 50 L1150 85" stroke="#ddd" stroke-width="4" fill="none" />
+  <path d="M50 715 L50 750 L80 750" stroke="#ddd" stroke-width="4" fill="none" />
+  <path d="M1120 750 L1150 750 L1150 715" stroke="#ddd" stroke-width="4" fill="none" />
+
+</svg>`;
+
+        function convertToPng() {
+            const canvas = document.createElement('canvas');
+            const targetWidth = 1200;
+            const targetHeight = 800;
+            const scale = 2; // High resolution
+            
+            canvas.width = targetWidth * scale;
+            canvas.height = targetHeight * scale;
+            
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+
+            const img = new Image();
+            // Use encodeURIComponent to handle special characters properly
+            const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgContent);
+            
+            img.onload = function() {
+                // Fill white background
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, targetWidth, targetHeight);
+                ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+                
+                const pngUrl = canvas.toDataURL('image/png');
+                
+                const resultImg = document.createElement('img');
+                resultImg.src = pngUrl;
+                resultImg.alt = "项目功能结构图";
+                // Ensure image fits in container visually but source is high res
+                resultImg.style.maxWidth = "100%"; 
+                resultImg.style.height = "auto";
+                
+                document.getElementById('container').appendChild(resultImg);
+                
+                // Set download link
+                const btn = document.getElementById('downloadBtn');
+                btn.href = pngUrl;
+            };
+            
+            img.onerror = function(e) {
+                console.error("SVG load error", e);
+                document.getElementById('container').innerHTML = "<p style='color:red'>图片加载失败，请检查浏览器是否支持 SVG data URI。</p>";
+            };
+            
+            img.src = svgUrl;
+        }
+
+        convertToPng();
+    </script>
+</body>
+</html>

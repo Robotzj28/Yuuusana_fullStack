@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>项目用例图 PNG 生成页</title>
+<style>
+    body { font-family: sans-serif; text-align: center; padding: 20px; background: #f0f2f5; }
+    h2 { color: #333; }
+    #container { margin-top: 20px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); display: inline-block; background: white; padding: 10px; border-radius: 8px; }
+    img { max-width: 100%; border: 1px solid #eee; }
+    .tip { color: #666; margin-bottom: 20px; }
+</style>
+</head>
+<body>
+    <h2>项目用例图 (PNG预览 - 细分版)</h2>
+    <p class="tip">请在下方的图片上点击 <b>鼠标右键</b>，选择 <b>“图片另存为...”</b> 即可保存为 PNG 文件。</p>
+    <div id="container"></div>
+
+    <script>
+        // SVG 内容 (已更新为8个细分功能)
+        const svgContent = `
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="white" />
+  <g transform="translate(150, 300)" stroke="black" stroke-width="2" fill="none">
+    <circle cx="0" cy="-30" r="15" />
+    <line x1="0" y1="-15" x2="0" y2="35" />
+    <line x1="-20" y1="0" x2="20" y2="0" />
+    <line x1="0" y1="35" x2="-15" y2="70" />
+    <line x1="0" y1="35" x2="15" y2="70" />
+    <text x="0" y="95" text-anchor="middle" stroke="none" fill="black" font-size="20" font-family="SimHei, sans-serif">用户</text>
+  </g>
+  <g stroke="black" stroke-width="2" fill="none" font-size="16" font-family="SimHei, sans-serif" text-anchor="middle">
+    <ellipse cx="550" cy="50" rx="110" ry="25" />
+    <text x="550" y="56" stroke="none" fill="black">首页数据看板</text>
+    <ellipse cx="550" cy="115" rx="110" ry="25" />
+    <text x="550" y="121" stroke="none" fill="black">基础品类管理</text>
+    <ellipse cx="550" cy="180" rx="110" ry="25" />
+    <text x="550" y="186" stroke="none" fill="black">原材料库维护</text>
+    <ellipse cx="550" cy="245" rx="110" ry="25" />
+    <text x="550" y="251" stroke="none" fill="black">半成品配方管理</text>
+    <ellipse cx="550" cy="310" rx="110" ry="25" />
+    <text x="550" y="316" stroke="none" fill="black">半成品成本估算</text>
+    <ellipse cx="550" cy="375" rx="110" ry="25" />
+    <text x="550" y="381" stroke="none" fill="black">成品配方管理</text>
+    <ellipse cx="550" cy="440" rx="110" ry="25" />
+    <text x="550" y="446" stroke="none" fill="black">成品定价与核算</text>
+    <ellipse cx="550" cy="505" rx="110" ry="25" />
+    <text x="550" y="511" stroke="none" fill="black">成本报表导出</text>
+  </g>
+  <g stroke="black" stroke-width="1.5">
+    <line x1="170" y1="290" x2="440" y2="50" />
+    <line x1="170" y1="290" x2="440" y2="115" />
+    <line x1="170" y1="290" x2="440" y2="180" />
+    <line x1="170" y1="290" x2="440" y2="245" />
+    <line x1="170" y1="290" x2="440" y2="310" />
+    <line x1="170" y1="290" x2="440" y2="375" />
+    <line x1="170" y1="290" x2="440" y2="440" />
+    <line x1="170" y1="290" x2="440" y2="505" />
+  </g>
+  <circle cx="50" cy="30" r="5" stroke="#999" fill="none" />
+  <circle cx="750" cy="30" r="5" stroke="#999" fill="none" />
+  <circle cx="50" cy="570" r="5" stroke="#999" fill="none" />
+  <circle cx="750" cy="570" r="5" stroke="#999" fill="none" />
+</svg>
+`;
+
+        function convertToPng() {
+            const canvas = document.createElement('canvas');
+            const scale = 2; // 2x 高清
+            canvas.width = 800 * scale;
+            canvas.height = 600 * scale;
+            const ctx = canvas.getContext('2d');
+            ctx.scale(scale, scale);
+
+            const img = new Image();
+            const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgContent);
+            
+            img.onload = function() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, 800, 600);
+                ctx.drawImage(img, 0, 0);
+                
+                const pngUrl = canvas.toDataURL('image/png');
+                
+                const resultImg = document.createElement('img');
+                resultImg.src = pngUrl;
+                resultImg.alt = "项目用例图";
+                document.getElementById('container').appendChild(resultImg);
+            };
+            
+            img.src = svgUrl;
+        }
+
+        convertToPng();
+    </script>
+</body>
+</html>

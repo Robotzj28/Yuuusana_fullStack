@@ -1,0 +1,233 @@
+[
+  {
+    "id": 301,
+    "name": "黄油面包",
+    "code": "FIN-BREAD-001",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.2 },
+      { "materialId": 102, "qty": 0.02 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.02,
+    "indirectCost": 0.8,
+    "price": 6.0
+  },
+  {
+    "id": 302,
+    "name": "香草奶油泡芙",
+    "code": "FIN-PUFF-002",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 201, "qty": 0.18 },
+      { "semiId": 203, "qty": 0.12 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 1.5,
+    "price": 12.0,
+    "categoryId": 2
+  },
+  {
+    "id": 303,
+    "name": "杏仁面包",
+    "code": "FIN-ALM-BREAD-003",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.25 },
+      { "materialId": 109, "qty": 0.03 },
+      { "materialId": 103, "qty": 0.02 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.02,
+    "indirectCost": 0.9,
+    "price": 7.5,
+    "categoryId": 1
+  },
+  {
+    "id": 304,
+    "name": "奶油面包卷",
+    "code": "FIN-BREAD-004",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.22 },
+      { "materialId": 102, "qty": 0.02 },
+      { "materialId": 103, "qty": 0.015 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.02,
+    "indirectCost": 0.85,
+    "price": 7.0,
+    "categoryId": 1
+  },
+  {
+    "id": 305,
+    "name": "核桃面包",
+    "code": "FIN-WALNUT-BREAD-005",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.24 },
+      { "materialId": 110, "qty": 0.03 },
+      { "materialId": 103, "qty": 0.02 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.02,
+    "indirectCost": 0.9,
+    "price": 8.0,
+    "categoryId": 1
+  },
+  {
+    "id": 306,
+    "name": "香草纸杯蛋糕",
+    "code": "FIN-CUPCAKE-006",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 206, "qty": 0.12 },
+      { "semiId": 203, "qty": 0.06 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 1.2,
+    "price": 10.0,
+    "categoryId": 2
+  },
+  {
+    "id": 307,
+    "name": "苹果馅饼",
+    "code": "FIN-APPLE-PIE-007",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 201, "qty": 0.15 },
+      { "semiId": 207, "qty": 0.18 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.04,
+    "indirectCost": 1.6,
+    "price": 14.0,
+    "categoryId": 2
+  },
+  {
+    "id": 308,
+    "name": "黄油曲奇",
+    "code": "FIN-COOKIE-008",
+    "unit": "pcs",
+    "bom": [
+      { "materialId": 102, "qty": 0.06 },
+      { "materialId": 101, "qty": 0.10 },
+      { "materialId": 103, "qty": 0.05 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.02,
+    "indirectCost": 0.7,
+    "price": 9.0,
+    "categoryId": 2
+  },
+  {
+    "id": 309,
+    "name": "香草海绵蛋糕",
+    "code": "FIN-SPONGE-009",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 206, "qty": 0.14 },
+      { "materialId": 112, "qty": 0.002 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 1.3,
+    "price": 12.0,
+    "categoryId": 2
+  },
+  {
+    "id": 310,
+    "name": "鸡肉面包卷",
+    "code": "FIN-CHICKEN-ROLL-010",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.22 },
+      { "materialId": 106, "qty": 0.06 },
+      { "materialId": 111, "qty": 0.001 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.05,
+    "indirectCost": 1.0,
+    "price": 11.0,
+    "categoryId": 1
+  },
+  {
+    "id": 311,
+    "name": "杏仁可颂",
+    "code": "FIN-ALMOND-CROISSANT-011",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 201, "qty": 0.10 },
+      { "semiId": 204, "qty": 0.08 },
+      { "materialId": 102, "qty": 0.02 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 1.4,
+    "price": 15.0,
+    "categoryId": 1
+  },
+  {
+    "id": 312,
+    "name": "奶油夹心面包",
+    "code": "FIN-CREAM-BREAD-012",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.22 },
+      { "semiId": 203, "qty": 0.08 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 0.95,
+    "price": 9.5,
+    "categoryId": 1
+  },
+  {
+    "id": 313,
+    "name": "生菜鸡肉三明治",
+    "code": "FIN-CHICKEN-SANDWICH-013",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 202, "qty": 0.18 },
+      { "materialId": 106, "qty": 0.06 },
+      { "materialId": 108, "qty": 0.05 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.06,
+    "indirectCost": 1.2,
+    "price": 12.0,
+    "categoryId": 1
+  },
+  {
+    "id": 314,
+    "name": "苹果派切片",
+    "code": "FIN-APPLE-PIE-SLICE-014",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 201, "qty": 0.12 },
+      { "semiId": 207, "qty": 0.14 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.04,
+    "indirectCost": 1.1,
+    "price": 10.0,
+    "categoryId": 2
+  },
+  {
+    "id": 315,
+    "name": "香草奶油蛋糕卷",
+    "code": "FIN-CREAM-ROLL-015",
+    "unit": "pcs",
+    "bom": [
+      { "semiId": 206, "qty": 0.18 },
+      { "semiId": 203, "qty": 0.10 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.05,
+    "indirectCost": 1.7,
+    "price": 16.0,
+    "categoryId": 2
+  }
+]

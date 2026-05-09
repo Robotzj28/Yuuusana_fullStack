@@ -1,0 +1,167 @@
+[
+  {
+    "id": 101,
+    "name": "高筋面粉",
+    "sku": "MAT-FLOUR-001",
+    "unit": "kg",
+    "price": 6.8,
+    "supplier": "某供应商A",
+    "stock": 240,
+    "category": "面粉",
+    "lossRate": 0.02
+  },
+  {
+    "id": 102,
+    "name": "黄油",
+    "sku": "MAT-BUTTER-002",
+    "unit": "kg",
+    "price": 38.5,
+    "supplier": "某供应商B",
+    "stock": 80,
+    "category": "油蛋奶",
+    "lossRate": 0.01
+  },
+  {
+    "id": 103,
+    "name": "白砂糖",
+    "sku": "MAT-SUGAR-003",
+    "unit": "kg",
+    "price": 6.0,
+    "supplier": "某供应商C",
+    "stock": 120,
+    "category": "糖盐",
+    "lossRate": 0.01
+  },
+  {
+    "id": 104,
+    "name": "食用盐",
+    "sku": "MAT-SALT-004",
+    "unit": "kg",
+    "price": 5.0,
+    "supplier": "某供应商C",
+    "stock": 200,
+    "category": "糖盐",
+    "lossRate": 0.00
+  },
+  {
+    "id": 105,
+    "name": "猪肉(前腿肉)",
+    "sku": "MAT-PORK-005",
+    "unit": "kg",
+    "price": 35.0,
+    "supplier": "某供应商D",
+    "stock": 50,
+    "category": "肉",
+    "lossRate": 0.05
+  },
+  {
+    "id": 106,
+    "name": "鸡胸肉",
+    "sku": "MAT-CHICKEN-006",
+    "unit": "kg",
+    "price": 26.0,
+    "supplier": "某供应商D",
+    "stock": 60,
+    "category": "肉",
+    "lossRate": 0.04
+  },
+  {
+    "id": 107,
+    "name": "苹果",
+    "sku": "MAT-APPLE-007",
+    "unit": "kg",
+    "price": 8.0,
+    "supplier": "某果蔬供应商",
+    "stock": 100,
+    "category": "鲜果蔬",
+    "lossRate": 0.03
+  },
+  {
+    "id": 108,
+    "name": "生菜",
+    "sku": "MAT-LETTUCE-008",
+    "unit": "kg",
+    "price": 4.0,
+    "supplier": "某果蔬供应商",
+    "stock": 90,
+    "category": "鲜果蔬",
+    "lossRate": 0.05
+  },
+  {
+    "id": 109,
+    "name": "杏仁",
+    "sku": "MAT-ALMOND-009",
+    "unit": "kg",
+    "price": 58.0,
+    "supplier": "坚果供应商A",
+    "stock": 40,
+    "category": "果仁",
+    "lossRate": 0.02
+  },
+  {
+    "id": 110,
+    "name": "核桃仁",
+    "sku": "MAT-WALNUT-010",
+    "unit": "kg",
+    "price": 48.0,
+    "supplier": "坚果供应商A",
+    "stock": 35,
+    "category": "果仁",
+    "lossRate": 0.02
+  },
+  {
+    "id": 111,
+    "name": "黑胡椒粉",
+    "sku": "MAT-PEPPER-011",
+    "unit": "kg",
+    "price": 80.0,
+    "supplier": "调味供应商A",
+    "stock": 25,
+    "category": "调味品",
+    "lossRate": 0.00
+  },
+  {
+    "id": 112,
+    "name": "香草精",
+    "sku": "MAT-VANILLA-012",
+    "unit": "kg",
+    "price": 260.0,
+    "supplier": "调味供应商A",
+    "stock": 10,
+    "category": "调味品",
+    "lossRate": 0.00
+  },
+  {
+    "id": 113,
+    "name": "烘焙纸",
+    "sku": "MAT-PAPER-013",
+    "unit": "pkg",
+    "price": 12.0,
+    "supplier": "辅料供应商A",
+    "stock": 120,
+    "category": "辅料",
+    "lossRate": 0.00
+  },
+  {
+    "id": 114,
+    "name": "包装盒(中)",
+    "sku": "MAT-BOX-014",
+    "unit": "pkg",
+    "price": 1.2,
+    "supplier": "辅料供应商A",
+    "stock": 400,
+    "category": "辅料",
+    "lossRate": 0.00
+  },
+  {
+    "id": 115,
+    "name": "鸡蛋",
+    "sku": "MAT-EGG-015",
+    "unit": "kg",
+    "price": 9.5,
+    "supplier": "蛋奶供应商A",
+    "stock": 180,
+    "category": "油蛋奶",
+    "lossRate": 0.03
+  }
+]

@@ -1,0 +1,16 @@
+[
+  { "id": 1, "name": "面包", "code": "bread", "type": "product", "children": [] },
+  { "id": 2, "name": "蛋糕", "code": "cake", "type": "product", "children": [] },
+  { "id": 100, "name": "面粉", "code": "flour", "type": "material", "children": [] },
+  { "id": 101, "name": "油蛋奶", "code": "oil_egg_milk", "type": "material", "children": [] },
+  { "id": 102, "name": "糖盐", "code": "sugar_salt", "type": "material", "children": [] },
+  { "id": 103, "name": "肉", "code": "meat", "type": "material", "children": [] },
+  { "id": 104, "name": "鲜果蔬", "code": "fresh_produce", "type": "material", "children": [] },
+  { "id": 105, "name": "果仁", "code": "nuts", "type": "material", "children": [] },
+  { "id": 106, "name": "调味品", "code": "seasonings", "type": "material", "children": [] },
+  { "id": 107, "name": "辅料", "code": "auxiliary", "type": "material", "children": [] },
+  { "id": 200, "name": "面团", "code": "dough", "type": "semi", "children": [] },
+  { "id": 201, "name": "种面", "code": "sponge", "type": "semi", "children": [] },
+  { "id": 202, "name": "蛋糕糊", "code": "batter", "type": "semi", "children": [] },
+  { "id": 203, "name": "馅料", "code": "filling", "type": "semi", "children": [] }
+]

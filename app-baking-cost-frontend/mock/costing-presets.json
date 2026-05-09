@@ -1,0 +1,41 @@
+{
+  "daily": [
+    {
+      "date": "2025-11-01",
+      "purchases": [
+        { "materialId": 101, "weightGram": 3000 },
+        { "materialId": 102, "weightGram": 500 },
+        { "materialId": 103, "weightGram": 800 }
+      ],
+      "productions": [
+        { "finishedId": 301, "count": 60 }
+      ]
+    }
+  ],
+  "weekly": [
+    {
+      "week": "2025-W45",
+      "purchases": [
+        { "materialId": 101, "weightGram": 18000 },
+        { "materialId": 102, "weightGram": 3000 },
+        { "materialId": 103, "weightGram": 5000 }
+      ],
+      "productions": [
+        { "finishedId": 301, "count": 420 }
+      ]
+    }
+  ],
+  "monthly": [
+    {
+      "month": "2025-11",
+      "purchases": [
+        { "materialId": 101, "weightGram": 72000 },
+        { "materialId": 102, "weightGram": 9000 },
+        { "materialId": 103, "weightGram": 20000 }
+      ],
+      "productions": [
+        { "finishedId": 301, "count": 1800 }
+      ]
+    }
+  ]
+}

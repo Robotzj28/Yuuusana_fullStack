@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuuusana.yuuusana.mapper.CategoryMapper">
+    <resultMap id="CategoryMap" type="com.yuuusana.yuuusana.domain.Category">
+        <id property="id" column="id" />
+        <result property="parentId" column="parent_id" />
+        <result property="name" column="name" />
+        <result property="type" column="type" />
+        <result property="orderIndex" column="order_index" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="isDeleted" column="is_deleted" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id, parent_id, name, type, order_index, create_by, create_time, update_by, update_time, is_deleted, remark
+    </sql>
+
+    <select id="selectById" resultMap="CategoryMap">
+        SELECT <include refid="Base_Column_List"/> FROM category WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="CategoryMap">
+        SELECT <include refid="Base_Column_List"/> FROM category
+        WHERE is_deleted = 0
+        <if test="type != null and type != ''">AND type = #{type}</if>
+        <if test="keyword != null and keyword != ''">AND name LIKE CONCAT('%', #{keyword}, '%')</if>
+        ORDER BY order_index ASC, id ASC
+    </select>
+
+    <insert id="insert" parameterType="com.yuuusana.yuuusana.domain.Category">
+        INSERT INTO category(parent_id, name, type, order_index, create_by, create_time, update_by, update_time, is_deleted, remark)
+        VALUES(#{parentId}, #{name}, #{type}, #{orderIndex}, #{createBy}, #{createTime}, #{updateBy}, #{updateTime}, 0, #{remark})
+    </insert>
+
+    <update id="update" parameterType="com.yuuusana.yuuusana.domain.Category">
+        UPDATE category SET parent_id=#{parentId}, name=#{name}, type=#{type}, order_index=#{orderIndex}, update_by=#{updateBy}, update_time=#{updateTime}, remark=#{remark}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        UPDATE category SET is_deleted=1 WHERE id = #{id}
+    </delete>
+
+    <update id="batchUpdateOrder">
+        UPDATE category
+        SET order_index = CASE id
+        <foreach collection="items" item="item">
+            WHEN #{item.id} THEN #{item.orderIndex}
+        </foreach>
+        END
+        WHERE id IN
+        <foreach collection="items" item="item" open="(" separator="," close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+    <update id="batchUpdateOrderById">
+        UPDATE category
+        SET order_index = CASE id
+        <foreach collection="items" item="item">
+            WHEN #{item.id} THEN #{item.orderIndex}
+        </foreach>
+        END
+        WHERE id IN
+        <foreach collection="items" item="item" open="(" separator="," close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+    <select id="selectByNameAndType" resultMap="CategoryMap">
+        SELECT <include refid="Base_Column_List"/>
+        FROM category
+        WHERE is_deleted = 0 AND name = #{name} AND type = #{type}
+        LIMIT 1
+    </select>
+</mapper>

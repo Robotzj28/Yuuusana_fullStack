@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- 背景 -->
+  <rect width="800" height="600" fill="white" />
+  
+  <!-- 用户小人 -->
+  <g transform="translate(150, 300)" stroke="black" stroke-width="2" fill="none">
+    <circle cx="0" cy="-30" r="15" />
+    <line x1="0" y1="-15" x2="0" y2="35" />
+    <line x1="-20" y1="0" x2="20" y2="0" />
+    <line x1="0" y1="35" x2="-15" y2="70" />
+    <line x1="0" y1="35" x2="15" y2="70" />
+    <text x="0" y="95" text-anchor="middle" stroke="none" fill="black" font-size="20" font-family="SimHei, sans-serif">用户</text>
+  </g>
+
+  <!-- 功能模块 (8个细分功能) -->
+  <g stroke="black" stroke-width="2" fill="none" font-size="16" font-family="SimHei, sans-serif" text-anchor="middle">
+    <!-- 1 -->
+    <ellipse cx="550" cy="50" rx="110" ry="25" />
+    <text x="550" y="56" stroke="none" fill="black">首页数据看板</text>
+    
+    <!-- 2 -->
+    <ellipse cx="550" cy="115" rx="110" ry="25" />
+    <text x="550" y="121" stroke="none" fill="black">基础品类管理</text>
+    
+    <!-- 3 -->
+    <ellipse cx="550" cy="180" rx="110" ry="25" />
+    <text x="550" y="186" stroke="none" fill="black">原材料库维护</text>
+    
+    <!-- 4 -->
+    <ellipse cx="550" cy="245" rx="110" ry="25" />
+    <text x="550" y="251" stroke="none" fill="black">半成品配方管理</text>
+    
+    <!-- 5 -->
+    <ellipse cx="550" cy="310" rx="110" ry="25" />
+    <text x="550" y="316" stroke="none" fill="black">半成品成本估算</text>
+    
+    <!-- 6 -->
+    <ellipse cx="550" cy="375" rx="110" ry="25" />
+    <text x="550" y="381" stroke="none" fill="black">成品配方管理</text>
+    
+    <!-- 7 -->
+    <ellipse cx="550" cy="440" rx="110" ry="25" />
+    <text x="550" y="446" stroke="none" fill="black">成品定价与核算</text>
+
+    <!-- 8 -->
+    <ellipse cx="550" cy="505" rx="110" ry="25" />
+    <text x="550" y="511" stroke="none" fill="black">成本报表导出</text>
+  </g>
+
+  <!-- 连接线 -->
+  <g stroke="black" stroke-width="1.5">
+    <line x1="170" y1="290" x2="440" y2="50" />
+    <line x1="170" y1="290" x2="440" y2="115" />
+    <line x1="170" y1="290" x2="440" y2="180" />
+    <line x1="170" y1="290" x2="440" y2="245" />
+    <line x1="170" y1="290" x2="440" y2="310" />
+    <line x1="170" y1="290" x2="440" y2="375" />
+    <line x1="170" y1="290" x2="440" y2="440" />
+    <line x1="170" y1="290" x2="440" y2="505" />
+  </g>
+  
+  <!-- 装饰点 -->
+  <circle cx="50" cy="30" r="5" stroke="#999" fill="none" />
+  <circle cx="750" cy="30" r="5" stroke="#999" fill="none" />
+  <circle cx="50" cy="570" r="5" stroke="#999" fill="none" />
+  <circle cx="750" cy="570" r="5" stroke="#999" fill="none" />
+</svg>

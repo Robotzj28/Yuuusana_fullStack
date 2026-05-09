@@ -1,0 +1,103 @@
+[
+  {
+    "id": 201,
+    "name": "酥皮",
+    "code": "SEMI-PUFF-001",
+    "unit": "kg",
+    "categoryId": 200,
+    "bom": [
+      { "materialId": 101, "qty": 1.2 },
+      { "materialId": 102, "qty": 0.3 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.05,
+    "indirectCost": 12.5
+  },
+  {
+    "id": 202,
+    "name": "面团",
+    "code": "SEMI-DOUGH-002",
+    "unit": "kg",
+    "categoryId": 200,
+    "bom": [
+      { "materialId": 101, "qty": 2.0 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 8.0
+  },
+  {
+    "id": 203,
+    "name": "香草奶油酱",
+    "code": "SEMI-CREAM-003",
+    "unit": "kg",
+    "categoryId": 203,
+    "bom": [
+      { "materialId": 102, "qty": 0.4 },
+      { "materialId": 103, "qty": 0.12 },
+      { "materialId": 112, "qty": 0.005 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.04,
+    "indirectCost": 9.2
+  },
+  {
+    "id": 204,
+    "name": "杏仁碎",
+    "code": "SEMI-ALMOND-004",
+    "unit": "kg",
+    "categoryId": 203,
+    "bom": [
+      { "materialId": 109, "qty": 1.0 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.01,
+    "indirectCost": 3.0
+  },
+  {
+    "id": 205,
+    "name": "种面",
+    "code": "SEMI-PREFERMENT-005",
+    "unit": "kg",
+    "categoryId": 201,
+    "bom": [
+      { "materialId": 101, "qty": 1.0 },
+      { "materialId": 103, "qty": 0.02 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.03,
+    "indirectCost": 6.0
+  },
+  {
+    "id": 206,
+    "name": "蛋糕糊",
+    "code": "SEMI-CAKE-BATTER-006",
+    "unit": "kg",
+    "categoryId": 202,
+    "bom": [
+      { "materialId": 101, "qty": 0.50 },
+      { "materialId": 115, "qty": 0.50 },
+      { "materialId": 103, "qty": 0.35 },
+      { "materialId": 102, "qty": 0.20 },
+      { "materialId": 112, "qty": 0.005 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.06,
+    "indirectCost": 10.0
+  },
+  {
+    "id": 207,
+    "name": "馅料",
+    "code": "SEMI-FILLING-007",
+    "unit": "kg",
+    "categoryId": 203,
+    "bom": [
+      { "materialId": 107, "qty": 0.80 },
+      { "materialId": 103, "qty": 0.15 },
+      { "materialId": 102, "qty": 0.10 }
+    ],
+    "directCost": 0,
+    "lossRate": 0.08,
+    "indirectCost": 7.5
+  }
+]

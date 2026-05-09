@@ -1,0 +1,32 @@
+CREATE TABLE IF NOT EXISTS costing_record (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  period_type VARCHAR(32) NOT NULL,
+  period_start DATETIME NULL,
+  period_end DATETIME NULL,
+  remark VARCHAR(500),
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS costing_record_purchase (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  record_id BIGINT NOT NULL,
+  material_id BIGINT NOT NULL,
+  weight_gram INT NOT NULL,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS costing_record_production (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  record_id BIGINT NOT NULL,
+  finished_id BIGINT NOT NULL,
+  count INT NOT NULL,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS costing_record_result (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  record_id BIGINT NOT NULL,
+  material_id BIGINT NOT NULL,
+  grams DECIMAL(12,3) NOT NULL,
+  create_time DATETIME DEFAULT CURRENT_TIMESTAMP
+);

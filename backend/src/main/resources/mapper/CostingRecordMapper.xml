@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuuusana.yuuusana.mapper.CostingRecordMapper">
+    <resultMap id="RecordMap" type="com.yuuusana.yuuusana.domain.CostingRecord">
+        <id property="id" column="id" />
+        <result property="periodType" column="period_type" />
+        <result property="periodStart" column="period_start" />
+        <result property="periodEnd" column="period_end" />
+        <result property="remark" column="remark" />
+        <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <select id="selectList" resultMap="RecordMap">
+        SELECT id, period_type, period_start, period_end, remark, create_time
+        FROM costing_record
+        ORDER BY create_time DESC, id DESC
+    </select>
+
+    <select id="selectById" resultMap="RecordMap">
+        SELECT id, period_type, period_start, period_end, remark, create_time
+        FROM costing_record WHERE id = #{id}
+    </select>
+
+    <insert id="insertRecord" parameterType="com.yuuusana.yuuusana.domain.CostingRecord" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO costing_record(period_type, period_start, period_end, remark, create_time)
+        VALUES(#{periodType}, #{periodStart}, #{periodEnd}, #{remark}, #{createTime})
+    </insert>
+
+    <delete id="deleteRecord">
+        DELETE FROM costing_record WHERE id = #{id}
+    </delete>
+
+    <insert id="batchInsertPurchases">
+        INSERT INTO costing_record_purchase(record_id, material_id, weight_gram, create_time)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.recordId}, #{item.materialId}, #{item.weightGram}, NOW())
+        </foreach>
+    </insert>
+
+    <insert id="batchInsertProductions">
+        INSERT INTO costing_record_production(record_id, finished_id, count, create_time)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.recordId}, #{item.finishedId}, #{item.count}, NOW())
+        </foreach>
+    </insert>
+
+    <insert id="batchInsertResults">
+        INSERT INTO costing_record_result(record_id, material_id, grams, create_time)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.recordId}, #{item.materialId}, #{item.grams}, NOW())
+        </foreach>
+    </insert>
+
+    <resultMap id="PurchaseMap" type="com.yuuusana.yuuusana.domain.CostingPurchase">
+        <id property="id" column="id" />
+        <result property="recordId" column="record_id" />
+        <result property="materialId" column="material_id" />
+        <result property="weightGram" column="weight_gram" />
+    </resultMap>
+    <resultMap id="ProductionMap" type="com.yuuusana.yuuusana.domain.CostingProduction">
+        <id property="id" column="id" />
+        <result property="recordId" column="record_id" />
+        <result property="finishedId" column="finished_id" />
+        <result property="count" column="count" />
+    </resultMap>
+    <resultMap id="ResultMap" type="com.yuuusana.yuuusana.domain.CostingResult">
+        <id property="id" column="id" />
+        <result property="recordId" column="record_id" />
+        <result property="materialId" column="material_id" />
+        <result property="grams" column="grams" />
+    </resultMap>
+
+    <select id="selectPurchases" resultMap="PurchaseMap">
+        SELECT id, record_id, material_id, weight_gram FROM costing_record_purchase WHERE record_id = #{recordId}
+    </select>
+    <select id="selectProductions" resultMap="ProductionMap">
+        SELECT id, record_id, finished_id, count FROM costing_record_production WHERE record_id = #{recordId}
+    </select>
+    <select id="selectResults" resultMap="ResultMap">
+        SELECT id, record_id, material_id, grams FROM costing_record_result WHERE record_id = #{recordId}
+    </select>
+
+    <delete id="deletePurchases">
+        DELETE FROM costing_record_purchase WHERE record_id = #{recordId}
+    </delete>
+    <delete id="deleteProductions">
+        DELETE FROM costing_record_production WHERE record_id = #{recordId}
+    </delete>
+    <delete id="deleteResults">
+        DELETE FROM costing_record_result WHERE record_id = #{recordId}
+    </delete>
+</mapper>

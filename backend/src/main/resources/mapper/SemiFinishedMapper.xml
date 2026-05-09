@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.yuuusana.yuuusana.mapper.SemiFinishedMapper">
+    <resultMap id="SemiMap" type="com.yuuusana.yuuusana.domain.SemiFinished">
+        <id property="id" column="id" />
+        <result property="categoryId" column="category_id" />
+        <result property="name" column="name" />
+        <result property="orderIndex" column="order_index" />
+        <result property="createBy" column="create_by" />
+        <result property="createTime" column="create_time" />
+        <result property="updateBy" column="update_by" />
+        <result property="updateTime" column="update_time" />
+        <result property="isDeleted" column="is_deleted" />
+        <result property="remark" column="remark" />
+    </resultMap>
+
+    <resultMap id="SemiIngredientMap" type="com.yuuusana.yuuusana.domain.SemiFinishedIngredient">
+        <id property="id" column="id" />
+        <result property="semiId" column="semi_id" />
+        <result property="materialId" column="material_id" />
+        <result property="weightGram" column="weight_gram" />
+        <result property="lossRate" column="loss_rate" />
+    </resultMap>
+
+    <sql id="Semi_Columns">id, category_id, name, order_index, create_by, create_time, update_by, update_time, is_deleted, remark</sql>
+    <sql id="SemiIng_Columns">id, semi_id, material_id, weight_gram, loss_rate, create_time</sql>
+
+    <select id="selectById" resultMap="SemiMap">
+        SELECT <include refid="Semi_Columns"/> FROM semi_finished WHERE id = #{id} AND is_deleted = 0
+    </select>
+
+    <select id="selectList" resultMap="SemiMap">
+        SELECT <include refid="Semi_Columns"/> FROM semi_finished
+        WHERE is_deleted = 0
+        <if test="categoryId != null">AND category_id = #{categoryId}</if>
+        <if test="keyword != null and keyword != ''">AND name LIKE CONCAT('%', #{keyword}, '%')</if>
+        ORDER BY order_index ASC, id ASC
+    </select>
+
+    <insert id="insert" parameterType="com.yuuusana.yuuusana.domain.SemiFinished" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO semi_finished(category_id, name, order_index, create_by, create_time, update_by, update_time, is_deleted, remark)
+        VALUES(#{categoryId}, #{name}, #{orderIndex}, #{createBy}, #{createTime}, #{updateBy}, #{updateTime}, 0, #{remark})
+    </insert>
+
+    <update id="update" parameterType="com.yuuusana.yuuusana.domain.SemiFinished">
+        UPDATE semi_finished SET category_id=#{categoryId}, name=#{name}, order_index=#{orderIndex}, update_by=#{updateBy}, update_time=#{updateTime}, remark=#{remark}
+        WHERE id=#{id}
+    </update>
+
+    <delete id="deleteById">
+        UPDATE semi_finished SET is_deleted=1 WHERE id = #{id}
+    </delete>
+
+    <update id="batchUpdateOrder">
+        UPDATE semi_finished
+        SET order_index = CASE id
+        <foreach collection="items" item="item">
+            WHEN #{item.id} THEN #{item.orderIndex}
+        </foreach>
+        END
+        WHERE id IN
+        <foreach collection="items" item="item" open="(" separator="," close=")">
+            #{item.id}
+        </foreach>
+    </update>
+
+    <!-- Ingredients -->
+    <delete id="deleteIngredientsBySemiId">
+        DELETE FROM semi_finished_ingredient WHERE semi_id = #{semiId}
+    </delete>
+
+    <insert id="batchInsertIngredients">
+        INSERT INTO semi_finished_ingredient(semi_id, material_id, weight_gram, loss_rate, create_time)
+        VALUES
+        <foreach collection="items" item="item" separator=",">
+            (#{item.semiId}, #{item.materialId}, #{item.weightGram}, #{item.lossRate}, NOW())
+        </foreach>
+    </insert>
+
+    <select id="selectIngredients" resultMap="SemiIngredientMap">
+        SELECT <include refid="SemiIng_Columns"/> FROM semi_finished_ingredient WHERE semi_id = #{semiId}
+    </select>
+
+    <select id="selectMaxOrderIndex" resultType="int">
+        SELECT COALESCE(MAX(order_index), -1) FROM semi_finished WHERE is_deleted = 0 AND category_id = #{categoryId}
+    </select>
+</mapper>

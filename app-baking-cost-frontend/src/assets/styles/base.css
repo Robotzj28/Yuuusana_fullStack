@@ -1,0 +1,7 @@
+/* 全局基础样式与ElementUI主题微调 */
+html, body, #app { height: 100%; }
+.el-header { background: #ffffff; }
+.el-aside { background: #0f172a; }
+.el-menu { border-right: none; }
+.el-menu-item.is-active { background-color: rgba(58, 142, 230, 0.15); }
+.brand-gradient { background: linear-gradient(90deg, #3a8ee6 0%, #2b6cb0 100%); }

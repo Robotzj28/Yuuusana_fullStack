@@ -1,0 +1,126 @@
+[
+  {
+    "id": 1001,
+    "periodType": "day",
+    "periodValue": "2025-11-01",
+    "purchases": [
+      { "materialId": 101, "weightGram": 3000 },
+      { "materialId": 102, "weightGram": 600 },
+      { "materialId": 103, "weightGram": 900 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 60 }
+    ],
+    "createdAt": "2025-11-01T08:30:00Z"
+  },
+  {
+    "id": 1002,
+    "periodType": "week",
+    "periodValue": "2025-W45",
+    "purchases": [
+      { "materialId": 101, "weightGram": 18000 },
+      { "materialId": 102, "weightGram": 3200 },
+      { "materialId": 103, "weightGram": 5200 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 420 }
+    ],
+    "createdAt": "2025-11-04T10:00:00Z"
+  },
+  {
+    "id": 1003,
+    "periodType": "month",
+    "periodValue": "2025-11",
+    "purchases": [
+      { "materialId": 101, "weightGram": 72000 },
+      { "materialId": 102, "weightGram": 9000 },
+      { "materialId": 103, "weightGram": 20000 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 1800 }
+    ],
+    "createdAt": "2025-11-30T20:00:00Z"
+  },
+  {
+    "id": 1004,
+    "periodType": "day",
+    "periodValue": "2025-11-02",
+    "purchases": [
+      { "materialId": 101, "weightGram": 2800 },
+      { "materialId": 102, "weightGram": 500 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 55 }
+    ],
+    "createdAt": "2025-11-02T09:10:00Z"
+  },
+  {
+    "id": 1005,
+    "periodType": "week",
+    "periodValue": "2025-W44",
+    "purchases": [
+      { "materialId": 101, "weightGram": 16500 },
+      { "materialId": 102, "weightGram": 2800 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 390 }
+    ],
+    "createdAt": "2025-10-28T11:20:00Z"
+  },
+  {
+    "id": 1006,
+    "periodType": "month",
+    "periodValue": "2025-10",
+    "purchases": [
+      { "materialId": 101, "weightGram": 68000 },
+      { "materialId": 102, "weightGram": 8500 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 1720 }
+    ],
+    "createdAt": "2025-10-31T21:00:00Z"
+  }
+ ,
+  {
+    "id": 2001,
+    "periodType": "cycle",
+    "periodValue": "2025-10-01 ~ 2025-10-15",
+    "purchases": [
+      { "materialId": 101, "weightGram": 35000 },
+      { "materialId": 102, "weightGram": 4200 },
+      { "materialId": 103, "weightGram": 8000 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 900 }
+    ],
+    "createdAt": "2025-10-15T18:00:00Z"
+  },
+  {
+    "id": 2002,
+    "periodType": "cycle",
+    "periodValue": "2025-10-16 ~ 2025-10-31",
+    "purchases": [
+      { "materialId": 101, "weightGram": 36000 },
+      { "materialId": 102, "weightGram": 4300 },
+      { "materialId": 103, "weightGram": 8500 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 920 }
+    ],
+    "createdAt": "2025-10-31T22:10:00Z"
+  },
+  {
+    "id": 2003,
+    "periodType": "cycle",
+    "periodValue": "2025-11-01 ~ 2025-11-10",
+    "purchases": [
+      { "materialId": 101, "weightGram": 21000 },
+      { "materialId": 102, "weightGram": 2500 },
+      { "materialId": 103, "weightGram": 5000 }
+    ],
+    "productions": [
+      { "finishedId": 301, "count": 500 }
+    ],
+    "createdAt": "2025-11-10T12:00:00Z"
+  }
+]
